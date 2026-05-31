@@ -1,0 +1,640 @@
+{
+  "users": [
+    {
+      "id": "admin1",
+      "name": "Admin One",
+      "role": "admin",
+      "username": "admin.com",
+      "password": "admin@123"
+    },
+    {
+      "id": "demo123",
+      "name": "Demo User",
+      "role": "people",
+      "username": "demo",
+      "password": "demo",
+      "points": 980
+    },
+    {
+      "id": 1778493307309,
+      "name": "Hari Prasanth L",
+      "username": "hari.com",
+      "password": "hari@123",
+      "role": "people",
+      "points": 50
+    },
+    {
+      "id": 1778513673488,
+      "name": "hari",
+      "username": "hari@eng.com",
+      "password": "Hari@123",
+      "role": "contractor",
+      "points": 0
+    },
+    {
+      "id": 1778591786272,
+      "name": "ram",
+      "username": "ram@eng.com",
+      "password": "Eam@!123",
+      "role": "contractor",
+      "points": 0
+    },
+    {
+      "id": 1778851659247,
+      "name": "namakkal_main",
+      "username": "toll.com",
+      "password": "Toll@123",
+      "role": "toll",
+      "points": 10,
+      "price": 10,
+      "verified": true,
+      "tollNo": "T00002"
+    },
+    {
+      "id": 1778852563946,
+      "name": "namakkal",
+      "username": "toll1.com",
+      "password": "Toll@123",
+      "role": "toll",
+      "price": 10,
+      "points": 10,
+      "verified": true,
+      "tollNo": "T00001"
+    },
+    {
+      "id": 1778854242305,
+      "name": "namakkal",
+      "username": "toll2.com",
+      "password": "Toll@123",
+      "role": "toll",
+      "price": 10,
+      "verified": true,
+      "tollNo": "T00003"
+    },
+    {
+      "id": 1778855328501,
+      "name": "Amb 1",
+      "username": "amb1.com",
+      "password": "Amb@123",
+      "role": "ambulance",
+      "points": 0,
+      "phone": "9894131655",
+      "email": "ambulance@gmail.com",
+      "district": "namakkal",
+      "state": "Tamil Nadu",
+      "country": "India",
+      "verified": true
+    },
+    {
+      "id": 1778857506682,
+      "name": "Amb 2",
+      "username": "amb2.com",
+      "password": "Amb@123",
+      "role": "ambulance",
+      "points": 0,
+      "phone": "1234567890",
+      "email": "ambulance1@gmaill.com",
+      "district": "chennai",
+      "state": "Tamil Nadu",
+      "country": "India",
+      "verified": false
+    },
+    {
+      "id": 1778857868225,
+      "name": "KCBT",
+      "username": "toll3.com",
+      "password": "Toll@123",
+      "role": "toll",
+      "price": 10,
+      "verified": false,
+      "tollNo": null
+    },
+    {
+      "id": 1778863199079,
+      "name": "AMB 3",
+      "username": "amb3.com",
+      "password": "Amb@123",
+      "role": "ambulance",
+      "points": 0,
+      "verified": true,
+      "phone": "1234567890",
+      "district": "namakkal",
+      "state": "tamilnadu",
+      "hospital": "KMCH",
+      "email": ""
+    },
+    {
+      "id": 1778863608703,
+      "name": "harry",
+      "username": "harry.com",
+      "password": "Harry@123",
+      "role": "contractor",
+      "points": 0,
+      "phone": "1234567889",
+      "email": "harry@gmail.com",
+      "district": "Salem",
+      "state": "Tamil Nadu",
+      "country": "India",
+      "verified": true
+    },
+    {
+      "id": 1778864248538,
+      "name": "AMB 4",
+      "username": "amb4.com",
+      "password": "Amb@123",
+      "role": "ambulance",
+      "points": 0,
+      "verified": true,
+      "phone": "",
+      "district": "chengalpattu",
+      "state": "Tamil Nadu",
+      "hospital": "kaveri",
+      "email": ""
+    },
+    {
+      "id": 1780162884671,
+      "name": "steve",
+      "username": "steve.eng.com",
+      "password": "Steve@123",
+      "role": "contractor",
+      "points": 0,
+      "phone": "1234567890",
+      "email": "steve@gmail.com",
+      "district": "namakkal",
+      "state": "india",
+      "country": "India",
+      "verified": true
+    }
+  ],
+  "complaints": [
+    {
+      "id": 1778511126034,
+      "address": "sp pudur namakkal",
+      "dimensions": {
+        "l": "2",
+        "w": "3",
+        "d": "4"
+      },
+      "reporterId": "1778493307309",
+      "photoUrl": "/uploads/1778511126029-capture.jpg",
+      "status": "resolved",
+      "timestamp": "2026-05-11T14:52:06.034Z",
+      "assignedTo": "hari",
+      "assignedToId": 1778513673488,
+      "resolvedAt": "2026-05-12T07:06:55.328Z",
+      "resolvedPhotoUrl": "/uploads/1778569615322-fixed.jpg"
+    },
+    {
+      "id": 1778511516824,
+      "address": "Varanasi - Kanniyakumari Road (Old NH7), Thillaipuram, Namakkal, நாமக்கல் மாவட்டம், Tamil Nadu, 637001, India",
+      "dimensions": {
+        "l": "3",
+        "w": "2",
+        "d": "3"
+      },
+      "reporterId": "demo123",
+      "photoUrl": "/uploads/1778511516818-potholes1.png",
+      "status": "resolved",
+      "timestamp": "2026-05-11T14:58:36.824Z",
+      "assignedTo": "hari",
+      "assignedToId": 1778513673488,
+      "reassignmentReason": "No reason provided",
+      "reassignedAt": "2026-05-12T09:47:40.799Z",
+      "resolvedAt": "2026-05-12T09:50:05.062Z",
+      "resolvedPhotoUrl": "/uploads/1778579405059-fixed.jpg"
+    },
+    {
+      "id": 1778512015158,
+      "address": "Varanasi - Kanniyakumari Road (Old NH7), Thillaipuram, Namakkal, Tamil Nadu, 637001, India",
+      "dimensions": {
+        "l": "1",
+        "w": "2",
+        "d": "1"
+      },
+      "reporterId": "demo123",
+      "photoUrl": "/uploads/1778512015155-potholes0.png",
+      "status": "resolved",
+      "timestamp": "2026-05-11T15:06:55.158Z",
+      "assignedTo": "hari",
+      "assignedToId": 1778513673488,
+      "reassignmentReason": "No reason provided",
+      "reassignedAt": "2026-05-12T10:49:47.072Z",
+      "resolvedAt": "2026-05-12T10:50:14.422Z",
+      "resolvedPhotoUrl": "/uploads/1778583014420-fixed.jpg"
+    },
+    {
+      "id": 1778591188751,
+      "address": "Nh44",
+      "reporterId": "demo123",
+      "photoUrl": "/uploads/1778591188741-capture.jpg",
+      "status": "resolved",
+      "timestamp": "2026-05-12T13:06:28.751Z",
+      "assignedTo": "hari",
+      "assignedToId": 1778513673488,
+      "submittedAt": "2026-05-12T13:07:40.075Z",
+      "resolvedPhotoUrl": "/uploads/1778591260069-fixed.jpg",
+      "resolvedAt": "2026-05-12T13:09:13.804Z"
+    },
+    {
+      "id": 1778591383026,
+      "address": "nh47",
+      "reporterId": "demo123",
+      "photoUrl": "/uploads/1778591383022-capture.jpg",
+      "status": "resolved",
+      "timestamp": "2026-05-12T13:09:43.026Z",
+      "assignedTo": "Demo Engineer",
+      "assignedToId": 9999000001,
+      "submittedAt": "2026-05-14T05:06:29.924Z",
+      "resolvedPhotoUrl": "/uploads/1778735189919-fixed.jpg",
+      "rejectionReason": "",
+      "rejectedAt": "2026-05-12T13:19:49.238Z",
+      "deadline": "2026-11-11",
+      "reassignmentReason": "No reason provided",
+      "reassignedAt": "2026-05-14T05:06:01.415Z",
+      "history": [
+        {
+          "event": "reassigned",
+          "from": "hari",
+          "to": "Demo Engineer",
+          "toId": 9999000001,
+          "reason": "No reason provided",
+          "timestamp": "2026-05-14T05:06:01.415Z"
+        },
+        {
+          "event": "approved",
+          "by": "Demo Engineer",
+          "timestamp": "2026-05-14T05:06:48.598Z"
+        }
+      ],
+      "resolvedAt": "2026-05-14T05:06:48.598Z"
+    },
+    {
+      "id": 1778600978260,
+      "address": "Ponnar Sankar Nagar, Namakkal, Tamil Nadu, 637001, India",
+      "reporterId": "demo123",
+      "photoUrl": "/uploads/1778600978257-capture.jpg",
+      "status": "resolved",
+      "timestamp": "2026-05-12T15:49:38.260Z",
+      "assignedTo": "Demo Engineer",
+      "assignedToId": 9999000001,
+      "deadline": "2026-11-11",
+      "submittedAt": "2026-05-14T04:58:01.327Z",
+      "resolvedPhotoUrl": "/uploads/1778734681315-fixed.jpg",
+      "resolvedAt": "2026-05-14T04:58:59.980Z",
+      "history": [
+        {
+          "event": "approved",
+          "by": "Demo Engineer",
+          "timestamp": "2026-05-14T04:58:59.980Z"
+        }
+      ]
+    },
+    {
+      "id": 1778601107180,
+      "address": "Ponnar Sankar Nagar, Namakkal, Tamil Nadu, 637001, India",
+      "reporterId": "demo123",
+      "photoUrl": "/uploads/1778601107178-capture.jpg",
+      "status": "resolved",
+      "timestamp": "2026-05-12T15:51:47.180Z",
+      "assignedTo": "Demo Engineer",
+      "assignedToId": 9999000001,
+      "history": [
+        {
+          "event": "assigned",
+          "to": "Demo Engineer",
+          "toId": 9999000001,
+          "timestamp": "2026-05-14T04:58:52.109Z"
+        },
+        {
+          "event": "approved",
+          "by": "Demo Engineer",
+          "timestamp": "2026-05-14T04:59:36.452Z"
+        }
+      ],
+      "submittedAt": "2026-05-14T04:59:26.176Z",
+      "resolvedPhotoUrl": "/uploads/1778734766174-fixed.jpg",
+      "resolvedAt": "2026-05-14T04:59:36.452Z"
+    },
+    {
+      "id": 1778693965760,
+      "address": "Tiruchengode - Namakkal Road, Thillaipuram, Namakkal, Tamil Nadu, 637001, India",
+      "reporterId": "demo123",
+      "photoUrl": "/uploads/1778693965754-capture.jpg",
+      "status": "resolved",
+      "timestamp": "2026-05-13T17:39:25.760Z",
+      "aiResult": {
+        "isReal": true,
+        "confidence": "95.3",
+        "status": "verified"
+      },
+      "locationInfo": {
+        "lat": 11.218254104241105,
+        "lng": 78.1626414031381,
+        "source": "website_camera",
+        "heading": 0
+      },
+      "assignedTo": "Demo Engineer",
+      "assignedToId": 9999000001,
+      "history": [
+        {
+          "event": "assigned",
+          "to": "Demo Engineer",
+          "toId": 9999000001,
+          "timestamp": "2026-05-13T17:40:15.190Z"
+        },
+        {
+          "event": "approved",
+          "by": "Demo Engineer",
+          "timestamp": "2026-05-13T17:42:18.723Z"
+        }
+      ],
+      "submittedAt": "2026-05-13T17:41:39.025Z",
+      "resolvedPhotoUrl": "/uploads/1778694099023-fixed.jpg",
+      "resolvedAt": "2026-05-13T17:42:18.723Z"
+    },
+    {
+      "id": 1778694812169,
+      "address": "Tiruchengode - Namakkal Road, Thillaipuram, Namakkal, Tamil Nadu, 637001, India",
+      "reporterId": "demo123",
+      "photoUrl": "/uploads/1778694812150-capture.jpg",
+      "status": "resolved",
+      "timestamp": "2026-05-13T17:53:32.169Z",
+      "aiResult": {
+        "isReal": true,
+        "confidence": "85.6",
+        "status": "verified"
+      },
+      "locationInfo": {
+        "lat": 11.21825,
+        "lng": 78.16264,
+        "source": "website_camera"
+      },
+      "assignedTo": "Demo Engineer",
+      "assignedToId": 9999000001,
+      "history": [
+        {
+          "event": "assigned",
+          "to": "Demo Engineer",
+          "toId": 9999000001,
+          "timestamp": "2026-05-13T17:54:28.804Z"
+        },
+        {
+          "event": "approved",
+          "by": "Demo Engineer",
+          "timestamp": "2026-05-14T05:05:50.938Z"
+        },
+        {
+          "event": "approved",
+          "by": "Demo Engineer",
+          "timestamp": "2026-05-14T05:31:18.906Z"
+        }
+      ],
+      "submittedAt": "2026-05-14T05:30:53.510Z",
+      "resolvedPhotoUrl": "/uploads/1778736653507-fixed.jpg",
+      "resolvedAt": "2026-05-14T05:31:18.906Z"
+    },
+    {
+      "id": 1778735365188,
+      "address": "Kottai Main Road, Thillaipuram, Namakkal, Tamil Nadu, 637001, India",
+      "reporterId": "demo123",
+      "photoUrl": "/uploads/1778735365181-capture.jpg",
+      "status": "resolved",
+      "timestamp": "2026-05-14T05:09:25.188Z",
+      "aiResult": {
+        "isReal": true,
+        "confidence": "95.5",
+        "status": "verified"
+      },
+      "locationInfo": {
+        "lat": 11.2185,
+        "lng": 78.163,
+        "source": "website_camera"
+      },
+      "assignedTo": "Demo Engineer",
+      "assignedToId": 9999000001,
+      "history": [
+        {
+          "event": "assigned",
+          "to": "Demo Engineer",
+          "toId": 9999000001,
+          "timestamp": "2026-05-14T05:13:51.761Z"
+        },
+        {
+          "event": "approved",
+          "by": "Demo Engineer",
+          "timestamp": "2026-05-14T05:31:22.020Z"
+        }
+      ],
+      "submittedAt": "2026-05-14T05:31:02.701Z",
+      "resolvedPhotoUrl": "/uploads/1778736662694-fixed.jpg",
+      "resolvedAt": "2026-05-14T05:31:22.020Z"
+    },
+    {
+      "id": 1778736598890,
+      "address": "Kottai Main Road, Thillaipuram, Namakkal, Tamil Nadu, 637001, India",
+      "reporterId": "demo123",
+      "photoUrl": "/uploads/1778736598885-capture.jpg",
+      "status": "pending",
+      "timestamp": "2026-05-14T05:29:58.890Z",
+      "aiResult": {
+        "isReal": true,
+        "confidence": "98.3",
+        "status": "verified"
+      },
+      "locationInfo": {
+        "lat": 11.21892740502796,
+        "lng": 78.16344978394297,
+        "source": "map_pin"
+      },
+      "priorityAnalyzed": true,
+      "priorityAnswer": "**Priority: LOW - 10%**\\n\\nThis pothole is located on a Local/City Road (Traffic Weight: 10/40 points). The physical volume of the pothole contributes 0/40 points. "
+    },
+    {
+      "id": 1778748280427,
+      "address": "Ponnar Sankar Nagar, Namakkal, Tamil Nadu, 637001, India",
+      "dimensions": {
+        "l": "1",
+        "w": "1",
+        "d": "1"
+      },
+      "reporterId": "demo123",
+      "photoUrl": "/uploads/1778748280420-capture.jpg",
+      "status": "rejected",
+      "timestamp": "2026-05-14T08:44:40.427Z",
+      "aiResult": {
+        "isReal": true,
+        "confidence": 100,
+        "status": "manual_submission"
+      },
+      "locationInfo": {
+        "lat": 11.218302153690184,
+        "lng": 78.16260504372802,
+        "source": "gps"
+      },
+      "assignedTo": "Demo Engineer",
+      "assignedToId": 9999000001,
+      "history": [
+        {
+          "event": "assigned",
+          "to": "Demo Engineer",
+          "toId": 9999000001,
+          "timestamp": "2026-05-14T09:00:42.550Z"
+        },
+        {
+          "event": "admin_approved",
+          "by": "Demo Engineer",
+          "timestamp": "2026-05-14T09:02:45.275Z"
+        },
+        {
+          "event": "rejected",
+          "engineer": "Demo Engineer",
+          "engineerId": 9999000001,
+          "reason": "not proper",
+          "timestamp": "2026-05-14T09:03:17.195Z"
+        }
+      ],
+      "submittedAt": "2026-05-14T09:02:21.835Z",
+      "resolvedPhotoUrl": "/uploads/1778749341833-fixed.jpg",
+      "adminApprovedAt": "2026-05-14T09:02:45.275Z",
+      "rejectionReason": "not proper",
+      "rejectedAt": "2026-05-14T09:03:17.195Z"
+    }
+  ],
+  "accidents": [],
+  "contractors": [
+    {
+      "id": 1,
+      "name": "Larsen & Toubro (L&T)",
+      "credits": 100,
+      "projects": 5,
+      "rating": 4.8
+    },
+    {
+      "id": 2,
+      "name": "Dilip Buildcon Ltd.",
+      "credits": 85,
+      "projects": 3,
+      "rating": 4.2
+    },
+    {
+      "id": 3,
+      "name": "IRB Infrastructure",
+      "credits": 120,
+      "projects": 7,
+      "rating": 4.9
+    },
+    {
+      "id": 4,
+      "name": "Ashoka Buildcon Ltd.",
+      "credits": 95,
+      "projects": 4,
+      "rating": 4.5
+    },
+    {
+      "id": 5,
+      "name": "GR Infraprojects",
+      "credits": 70,
+      "projects": 2,
+      "rating": 3.9
+    },
+    {
+      "id": 1778513673488,
+      "name": "hari",
+      "credits": 100,
+      "projects": 4,
+      "rating": 5
+    },
+    {
+      "id": 1778591786272,
+      "name": "ram",
+      "credits": 100,
+      "projects": 0,
+      "rating": 5
+    },
+    {
+      "id": 9999000001,
+      "name": "Demo Engineer",
+      "credits": 100,
+      "projects": 7,
+      "rating": 5
+    },
+    {
+      "id": 1778863608703,
+      "name": "harry",
+      "credits": 100,
+      "projects": 0,
+      "rating": 5
+    },
+    {
+      "id": 1780162884671,
+      "name": "steve",
+      "credits": 100,
+      "projects": 0,
+      "rating": 5
+    }
+  ],
+  "tolls": [
+    {
+      "id": 1778851659247,
+      "name": "namakkal_main",
+      "username": "toll.com",
+      "password": "Toll@123",
+      "role": "toll",
+      "price": 10,
+      "verified": true,
+      "tollNo": "T00002"
+    },
+    {
+      "id": 1778852563946,
+      "name": "namakkal",
+      "username": "toll1.com",
+      "password": "Toll@123",
+      "role": "toll",
+      "price": 10,
+      "verified": true,
+      "tollNo": "T00001"
+    },
+    {
+      "id": 1778854242305,
+      "name": "namakkal",
+      "username": "toll2.com",
+      "password": "Toll@123",
+      "role": "toll",
+      "price": 10,
+      "verified": true,
+      "tollNo": "T00003"
+    },
+    {
+      "id": 1778857868225,
+      "name": "KCBT",
+      "username": "toll3.com",
+      "password": "Toll@123",
+      "role": "toll",
+      "price": 10,
+      "verified": false,
+      "tollNo": null
+    }
+  ],
+  "transactions": [
+    {
+      "id": 1778854662267,
+      "citizenId": "demo123",
+      "citizenName": "Demo User",
+      "tollId": 1778852563946,
+      "tollName": "namakkal",
+      "tollNo": "T00001",
+      "amount": 10,
+      "timestamp": "2026-05-15T14:17:42.267Z"
+    },
+    {
+      "id": 1778854840416,
+      "citizenId": "demo123",
+      "citizenName": "Demo User",
+      "tollId": 1778851659247,
+      "tollName": "namakkal_main",
+      "tollNo": "T00002",
+      "amount": 10,
+      "timestamp": "2026-05-15T14:20:40.416Z"
+    }
+  ]
+}

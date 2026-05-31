@@ -1,0 +1,78 @@
+POTHOLE PRIORITY SCORING FORMULA - EXPLANATION AND BREAKDOWN
+
+1. WHY THIS MATHEMATICAL FORMULA IS HIGHLY EFFICIENT
+----------------------------------------------------
+Unlike an AI model which "guesses" a number based on natural language, a strict mathematical formula provides:
+- Absolute Consistency: A pothole with the exact same dimensions on the exact same road will always yield the exact same score.
+- Instantaneous Execution: Calculating a math equation takes roughly 0.001 seconds on the server, whereas waiting for an AI API takes 2 to 4 seconds.
+- Modifiability: Administrators can directly tweak the weights (e.g., increasing the depth multiplier during monsoon season) without having to "prompt engineer" an AI.
+
+2. WHY A +15% INCREASE FOR REJECTED CASES?
+----------------------------------------------------
+When a repair is marked as "rejected" by an administrator or citizen, it means the contractor failed to meet quality standards. 
+We add an automatic flat +15% penalty boost to the priority for the following reasons:
+- SLA Enforcement (Service Level Agreement): A rejected case represents a broken contract timeline. The +15% pushes it higher up the queue to ensure it doesn't linger.
+- Safety Risk Escalation: If a pothole was supposedly "fixed" but rejected, it often means loose gravel or poor patching was left behind, which can actually be MORE dangerous to two-wheelers than the original pothole.
+- It guarantees that an average priority local road (e.g., 50%) suddenly spikes to a higher priority (65%), forcing the engineer to return and fix their mistake immediately.
+
+3. HOW THE 40%, 25%, AND 10% WEIGHTS WERE ASSIGNED
+----------------------------------------------------
+The Traffic Weight score makes up almost half of the total priority (up to 40 out of 100 points) because the location of a pothole is often more dangerous than its size.
+- National Highways (NH - 40 points): These roads handle heavy commercial traffic and vehicles moving at high speeds (80-100+ km/h). Thus, it gets the maximum baseline score.
+- State Highways (SH - 25 points): These connect major districts and cities. They have moderate-to-high speeds.
+- Local/City Roads (10 points): Vehicles travel at much lower speeds (30-40 km/h).
+
+Why cap NH at 40 instead of 50 or higher? (Mathematical Balance)
+- If we gave NH a 60-point baseline, a tiny 1-inch cosmetic scratch on an NH would start at 60 points. Meanwhile, a massive, life-threatening 2-foot crater on a State Highway might only start at 25 points, and even with maximum size points, it might never surpass the tiny NH scratch.
+- By capping the road weight at 40 points, we perfectly divide the remaining 60 points of the 100-point scale for other critical factors:
+   * 40 points maximum for Pothole Volume/Size.
+   * 20 points maximum for Status/Time penalties.
+
+4. ADDING CONNECTING/ARTERIAL ROADS (NH to NH, NH to SH)
+----------------------------------------------------
+If we expand the formula to include "Connecting Roads" (Arterial or Bypass roads), we can slot their scores between the existing tiers:
+
+Updated Theoretical Traffic Weight Scale (in points):
+- National Highway (NH): 40
+- NH-to-NH Connector: 35
+- NH-to-SH Connector: 30
+- State Highway (SH): 25
+- SH-to-SH Connector: 20
+- Local/City Road: 10
+
+5. THE VOLUME FACTOR AND EXPECTED MAXIMUM VOLUME
+----------------------------------------------------
+The Volume Factor measures the physical danger of the pothole. To calculate this, we use the formula:
+Volume Factor = (Length × Width × Depth) / Max_Expected_Volume * 40
+
+- What is the Max_Expected_Volume? 
+  We define a "catastrophic crater" as the maximum expected volume (e.g., 100cm x 100cm x 20cm = 200,000 cubic cm). If a pothole reaches or exceeds this volume, its severity ratio is capped at 1.0 (100% severity).
+
+- Why is it multiplied by 40? And why is Traffic Weight NOT multiplied by 60?
+  The total priority score is out of 100 maximum points. 
+  The "Traffic Weight" (like NH = 40) is ALREADY a flat point value. We simply add 40 points to the score. It doesn't need to be multiplied because it is not a ratio.
+  However, the Volume calculation `(L × W × D) / 200,000` gives us a RATIO (a fraction between 0.0 and 1.0). To convert that fraction into actual points on our 100-point scale, we MUST multiply it by the maximum points allowed for volume. Because we decided volume is worth up to 40 points, we multiply the ratio by 40. 
+  Example: A half-max pothole ratio is 0.5. 0.5 * 40 = 20 points.
+
+6. THE COMPLETE PRIORITY FORMULA
+----------------------------------------------------
+Final Priority Score (%) = (Volume Factor) + (Traffic Weight) + (Rejection Penalty)
+
+Where:
+- Volume Factor = Minimum( (L × W × D) / 200,000, 1.0 ) * 40
+- Traffic Weight = 40 (NH), 35 (NH-NH), 25 (SH), 10 (Local)
+- Rejection Penalty = 15 * Number_of_Rejections
+
+7. MULTIPLE REJECTIONS (ESCALATION SCENARIO)
+----------------------------------------------------
+You asked: "If a case has 80% priority after the first time rejection, and then there occurs two more times rejection after that, what will be the priority?"
+
+Since the penalty is +15% per rejection, multiple rejections stack.
+- Base Score before any rejections = 65%
+- After 1st Rejection: 65% + 15% = 80%
+- After 2nd Rejection: 80% + 15% = 95%
+- After 3rd Rejection: 95% + 15% = 110%
+
+How do we handle 110%? 
+A priority score cannot mathematically exceed 100%. Therefore, any score that goes above 100% is capped at 100% and triggers an automatic "CRITICAL SEVERITY" status.
+So, after the 3rd rejection, the score becomes exactly 100% (Maximum Priority), meaning this pothole overrides all other tasks in the entire city and must be completed immediately.

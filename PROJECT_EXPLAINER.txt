@@ -1,0 +1,27 @@
+# API Key Management Strategy in ROTRA
+
+The ROTRA platform utilizes multiple distinct API keys for the Tavily AI service (`TAVILY_API_KEY` and `TAVILY_API_KEY_2`). The reasoning behind this strict separation is to divide core responsibilities and ensure clean data tracking for two completely separate administrative tasks.
+
+Here is the exact purpose of each key:
+
+### 1. Primary Key (`TAVILY_API_KEY`) - Contract & Project Details ONLY
+The first API key is exclusively used by the system to gather **contract details** related to specific road projects. 
+When an admin or user requests information about a road, this key searches for:
+- The name of the contractor assigned to the road.
+- The total allocated fund/budget for the project.
+- The award year of the contract in India.
+*This key is not used for any other purpose.*
+
+### 2. Secondary Key (`TAVILY_API_KEY_2`) - Pothole Priority Analysis ONLY
+The second API key is dedicated entirely to **analyzing the priority** of reported potholes.
+When an admin clicks "Analyze Priority" on a complaint, this key evaluates:
+- The exact dimensions of the pothole (Length, Width, Depth).
+- The popularity and traffic volume of the reported road (e.g., main highway vs. side street).
+It then assigns a priority level (HIGH, MEDIUM, LOW) so the admin knows which hazard to address first.
+*This key is not used for any other purpose.*
+
+### Why separate them?
+By enforcing this strict separation:
+- **Clean Quota Management**: We ensure that a high volume of priority checks (Key 2) doesn't consume the quota needed for deep, detailed contract investigations (Key 1).
+- **Billing Transparency**: Project managers can see exactly how much API usage goes toward "Contract Auditing" versus "Hazard Prioritization".
+- **Specialized AI Prompts**: Since each key handles a completely different type of AI query, keeping them isolated prevents cross-contamination of logic and makes future troubleshooting and scaling much easier.

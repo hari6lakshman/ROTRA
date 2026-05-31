@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROTRA | Smart Road Safety</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.js"></script>
+    <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Redirect script moved to end of body for proper execution after DOM load -->
+    <script src="https://cdn.jsdelivr.net/npm/exif-js"></script>
+    <!-- Chart.js for stats infographics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .ai-scanner {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 255, 100, 0.1);
+            border: 2px solid var(--secondary);
+            animation: scan 2s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 10;
+        }
+        @keyframes scan {
+            0% { clip-path: inset(0 0 100% 0); }
+            50% { clip-path: inset(0 0 0 0); }
+            100% { clip-path: inset(100% 0 0 0); }
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- Main Landing -->
+        <section id="landing" class="page active landing-fullscreen">
+            <!-- Animated Background -->
+            <div class="landing-bg">
+                <div class="landing-blob blob-1"></div>
+                <div class="landing-blob blob-2"></div>
+                <div class="landing-blob blob-3"></div>
+                <div class="landing-blob blob-4"></div>
+                <div class="landing-grid-overlay"></div>
+            </div>
+
+            <!-- Floating particles -->
+            <div class="particles" id="particles-container"></div>
+
+            <div class="landing-content">
+                <!-- Logo + Brand -->
+                <div class="landing-brand">
+                    <div class="logo-glow-ring">
+                        <div class="logo-container">
+                            <img src="favicon.svg" alt="ROTRA Logo" class="rotra-logo" />
+                        </div>
+                    </div>
+                    <div class="brand-text">
+                        <div class="landing-badge">
+                            <span class="pulse-dot"></span>
+                            AI-Powered Road Safety Platform
+                        </div>
+                        <h1 class="landing-title">
+                            <span class="landing-gradient-text">ROTRA</span>
+                        </h1>
+                        <p class="landing-subtitle">
+                            Connecting citizens, government, and emergency services<br/>for <span style="color: var(--secondary); font-weight: 700;">safer roads</span> across India.
+                        </p>
+                        <div class="landing-stats">
+                            <div class="stat-item">
+                                <span class="stat-number" style="color: var(--primary);">AI</span>
+                                <span class="stat-label">Powered</span>
+                            </div>
+                            <div class="stat-divider"></div>
+                            <div class="stat-item">
+                                <span class="stat-number" style="color: var(--secondary);">5</span>
+                                <span class="stat-label">Portals</span>
+                            </div>
+                            <div class="stat-divider"></div>
+                            <div class="stat-item">
+                                <span class="stat-number" style="color: var(--warning);">24/7</span>
+                                <span class="stat-label">Active</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portal Cards -->
+                <div class="portals-section">
+                    <p class="portals-heading">Select Your Portal</p>
+                    <div class="portal-grid-new">
+                        <div class="portal-card" onclick="window.location.href='?role=people'" data-color="blue">
+    <div class="portal-card-glow"></div>
+    <div class="portal-icon blue">
+        <i data-lucide="user-circle-2"></i>
+    </div>
+    <div class="portal-info">
+        <h3>Citizen Portal</h3>
+        <p>Report potholes, earn reward points &amp; track repairs in real-time.</p>
+    </div>
+    <div class="portal-arrow"><i data-lucide="arrow-right"></i></div>
+</div>
+
+<div class="portal-card" onclick="window.location.href='?role=admin'" data-color="green">
+    <div class="portal-card-glow"></div>
+    <div class="portal-icon green">
+        <i data-lucide="shield-check"></i>
+    </div>
+    <div class="portal-info">
+        <h3>Admin Portal</h3>
+        <p>Assign contracts, analyze priorities &amp; manage road safety data.</p>
+    </div>
+    <div class="portal-arrow"><i data-lucide="arrow-right"></i></div>
+</div>
+
+<div class="portal-card" onclick="window.location.href='?role=contractor'" data-color="orange">
+    <div class="portal-card-glow"></div>
+    <div class="portal-icon orange">
+        <i data-lucide="hard-hat"></i>
+    </div>
+    <div class="portal-info">
+        <h3>Engineer Portal</h3>
+        <p>Accept repairs, submit proof &amp; track your credit score.</p>
+    </div>
+    <div class="portal-arrow"><i data-lucide="arrow-right"></i></div>
+</div>
+
+<div class="portal-card" onclick="window.location.href='?role=ambulance'" data-color="pink">
+    <div class="portal-card-glow"></div>
+    <div class="portal-icon pink">
+        <i data-lucide="ambulance"></i>
+    </div>
+    <div class="portal-info">
+        <h3>Ambulance Portal</h3>
+        <p>AI-powered emergency routing &amp; pothole-safe path planning.</p>
+    </div>
+    <div class="portal-arrow"><i data-lucide="arrow-right"></i></div>
+</div>
+
+<div class="portal-card" onclick="window.location.href='?role=toll'" data-color="yellow">
+    <div class="portal-card-glow"></div>
+    <div class="portal-icon yellow">
+        <i data-lucide="badge-indian-rupee"></i>
+    </div>
+    <div class="portal-info">
+        <h3>Toll Portal</h3>
+        <p>Manage toll stations, view payments &amp; track transactions.</p>
+    </div>
+    <div class="portal-arrow"><i data-lucide="arrow-right"></i></div>
+</div>                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portals will be injected here or shown/hidden -->
+        <section id="auth" class="page">
+            <div class="glass-card auth-container">
+                <button onclick="window.location.href='/'" class="btn-text" style="margin-bottom: 2rem;"><i data-lucide="arrow-left"></i> Back to Home</button>
+                <h2 id="auth-title">Sign In</h2>
+                <form id="login-form">
+                    <div id="signup-name-group" class="input-group" style="display: none;">
+                        <label id="login-name-label">Full Name</label>
+                        <input type="text" id="login-name">
+                    </div>
+                    <div id="signup-extra-group" style="display: none;">
+                        <div class="input-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="login-phone" placeholder="+91 0000000000">
+                        </div>
+                        <div class="input-group">
+                            <label>Email ID</label>
+                            <input type="email" id="login-email" placeholder="example@mail.com">
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="input-group">
+                                <label>District</label>
+                                <input type="text" id="login-district" placeholder="District">
+                            </div>
+                            <div class="input-group">
+                                <label>State</label>
+                                <input type="text" id="login-state" placeholder="State">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Country</label>
+                            <input type="text" id="login-country" value="India">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Username</label>
+                        <input type="text" id="login-username" placeholder="Username" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <div id="signup-toll-group" class="input-group" style="display: none;">
+                        <label>Toll Tax Price (Points)</label>
+                        <input type="number" id="login-toll-price" placeholder="e.g. 50">
+                    </div>
+                    <div id="signup-ambulance-group" class="input-group" style="display: none;">
+                        <label>Hospital Name</label>
+                        <input type="text" id="login-hospital" placeholder="e.g. City General Hospital">
+                    </div>
+                    <button type="submit" id="auth-submit" class="btn-primary">Sign In</button>
+                    <p id="auth-toggle" class="auth-toggle-text">Don't have an account? <a href="#" id="toggle-link" onclick="toggleAuthMode(event)">Sign Up as Citizen</a></p>
+                </form>
+            </div>
+        </section>
+
+        <section id="portal-content" class="page">
+            <div class="wrapper">
+                <div class="background-blobs"></div>
+                <nav class="portal-nav">
+                    <div class="nav-left">
+                        <span id="portal-name">Portal Name</span>
+                    </div>
+                    <div class="nav-right" style="display: flex; align-items: center; gap: 1rem;">
+                        <span id="user-display">User Name</span>
+                        <button onclick="logout()" style="background: none; border: none; color: var(--text-dim); cursor: pointer;"><i data-lucide="log-out"></i></button>
+                    </div>
+                </nav>
+                <div id="portal-body" class="container"></div>
+            </div>
+        </section>
+
+        <!-- Image Lightbox Modal -->
+        <div id="image-modal" class="modal" onclick="if(event.target===this) closeImageModal()">
+            <span class="close-modal" onclick="closeImageModal()">&times;</span>
+            <div class="image-modal-inner" onclick="event.stopPropagation()">
+                <img class="image-modal-photo" id="modal-img" alt="Complaint photo">
+                <div id="modal-caption"></div>
+            </div>
+        </div>
+
+        <!-- Form Modal (Generic) -->
+        <div id="form-modal" class="modal">
+            <div class="glass-card modal-content" style="max-width: 500px; padding: 2rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h3 id="modal-form-title">Action Title</h3>
+                    <button onclick="closeFormModal()" class="btn-icon" style="color: var(--text-dim); border: none; background: none; cursor: pointer;"><i data-lucide="x"></i></button>
+                </div>
+                <div id="modal-form-body"></div>
+            </div>
+        </div>
+    </div>
+
+        <script src="script.js"></script>
+    <script>
+        // Portal routing is handled by initPageRoute() in script.js after data loads.
+        // Login sessions are stored in MongoDB; each tab only keeps a session token.
+    </script>
+    <script>
+        console.log('ROTRA UI Loaded');
+        lucide.createIcons();
+
+        // Generate floating particles on landing page
+        (function initParticles() {
+            const container = document.getElementById('particles-container');
+            if (!container) return;
+            const count = 80;
+            for (let i = 0; i < count; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                const size = Math.random() * 4 + 2;
+                const x = Math.random() * 100;
+                const delay = Math.random() * 8;
+                const duration = Math.random() * 10 + 8;
+                const opacity = Math.random() * 0.5 + 0.1;
+                const colors = ['#3b82f6', '#10b981', '#8b5cf6', '#f59e0b', '#ec4899'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                p.style.cssText = `
+                    width: ${size}px; height: ${size}px;
+                    left: ${x}%;
+                    background: ${color};
+                    opacity: ${opacity};
+                    animation-delay: ${delay}s;
+                    animation-duration: ${duration}s;
+                `;
+                container.appendChild(p);
+            }
+        })();
+
+    </script>
+</body>
+</html>

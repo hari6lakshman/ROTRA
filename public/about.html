@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROTRA | About</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate icon" type="image/png" href="favicon.png">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body {
+            width: 100%; min-height: 100%;
+            background: #060d1e;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        /* Grid Background with animated glow */
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(30, 144, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(30, 144, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: 1;
+            pointer-events: none;
+            perspective: 1000px;
+        }
+        .bg-grid::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 50%, transparent 20%, #060d1e 90%);
+        }
+        .glow-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: 1;
+            opacity: 0.5;
+            animation: float 10s infinite ease-in-out alternate;
+        }
+        .orb-1 {
+            width: 400px; height: 400px;
+            background: rgba(30, 144, 255, 0.2);
+            top: -100px; left: -100px;
+        }
+        .orb-2 {
+            width: 300px; height: 300px;
+            background: rgba(240, 120, 0, 0.15);
+            bottom: -50px; right: -50px;
+            animation-delay: -5s;
+        }
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(30px, 50px); }
+        }
+
+        #container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Title Styling */
+        .title-wrapper {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        h1 {
+            font-size: 52px;
+            font-weight: 900;
+            letter-spacing: 8px;
+            margin-bottom: 10px;
+            display: inline-block;
+            background: linear-gradient(135deg, #fff, #1e90ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 40px rgba(30, 144, 255, 0.4);
+        }
+        .subtitle {
+            font-size: 12px;
+            color: rgba(120, 190, 255, 0.7);
+            letter-spacing: 6px;
+            text-transform: uppercase;
+        }
+
+        /* Glassmorphism App Details */
+        .app-details {
+            background: rgba(10, 20, 45, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(30, 144, 255, 0.3);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 16px;
+            margin-bottom: 60px;
+            text-align: center;
+            font-size: 18px;
+            line-height: 1.8;
+            color: #d0e0ff;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(30, 144, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        .app-details::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+            transform: skewX(-25deg);
+            animation: shine 6s infinite;
+        }
+        @keyframes shine {
+            0% { left: -100%; }
+            20% { left: 200%; }
+            100% { left: 200%; }
+        }
+
+        /* Developers Section */
+        .section-title {
+            color: #f07800;
+            margin-bottom: 30px;
+            font-size: 20px;
+            text-align: center;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            text-shadow: 0 0 20px rgba(240, 120, 0, 0.4);
+        }
+        
+        .developers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        
+        /* Developer Cards */
+        .dev-card {
+            background: rgba(6, 13, 30, 0.8);
+            border: 1px solid rgba(30, 144, 255, 0.15);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .dev-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 3px;
+            background: linear-gradient(90deg, #1e90ff, #f07800);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+        .dev-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(240, 120, 0, 0.4);
+            box-shadow: 0 15px 35px rgba(240, 120, 0, 0.15), 0 0 20px rgba(30, 144, 255, 0.1);
+            background: rgba(10, 25, 50, 0.9);
+        }
+        .dev-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .dev-icon {
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            background: rgba(30, 144, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            border: 1px solid rgba(30, 144, 255, 0.3);
+            color: #1e90ff;
+            font-size: 24px;
+            transition: all 0.3s;
+        }
+        .dev-card:hover .dev-icon {
+            background: rgba(240, 120, 0, 0.1);
+            border-color: rgba(240, 120, 0, 0.4);
+            color: #f07800;
+            transform: rotateY(180deg);
+        }
+
+        .dev-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+        .dev-info {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            justify-content: center;
+        }
+        .dev-info span {
+            color: #1e90ff;
+        }
+
+        /* Back Button */
+        .btn-container {
+            text-align: center;
+            margin-top: 60px;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 40px;
+            background: linear-gradient(135deg, #0055bb, #1e90ff);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 700;
+            transition: all 0.3s;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(30, 144, 255, 0.3);
+        }
+        .back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(30, 144, 255, 0.5);
+            background: linear-gradient(135deg, #0066dd, #2aa0ff);
+        }
+        .back-btn svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.3s;
+        }
+        .back-btn:hover svg {
+            transform: translateX(-5px);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    
+    <div id="container">
+        <div class="title-wrapper">
+            <h1>ROTRA</h1>
+            <div class="subtitle">Road · Track · Analyse</div>
+        </div>
+        
+        <div class="app-details">
+            <span style="display:block; margin-bottom: 15px; color: #1e90ff; font-weight: 600; font-size: 14px; letter-spacing: 2px; text-transform: uppercase;">About The Platform</span>
+            ROTRA is an AI-powered road safety and pothole detection platform connecting Citizens, Admin, Engineers, Ambulances, and Toll Operators for safe and efficient travel. We strive to create a seamless ecosystem that ensures proactive maintenance and rapid emergency response.
+        </div>
+
+        <div class="section-title">Meet the Development Team</div>
+        
+        <div class="developers-grid">
+            <!-- Developer Cards generated dynamically to keep HTML clean -->
+            <script>
+                const devs = [
+                    { name: 'Hari Prasanth L', mail: 'hari.lakshman6@gmail.com', phone: '9894131655' },
+                    { name: 'Bhavishya R', mail: 'itznotbhavee@gmail.com', phone: '8220073799' },
+                    { name: 'Rithiga M K', mail: 'rithigamanjunathan@gmail.com', phone: '84285 95909' },
+                    { name: 'Dharani P', mail: 'dharapapa05@gmail.com', phone: '73053 39308' },
+                    { name: 'Berciyal Grace S', mail: 'berciyalgrace@gmail.com', phone: '8667258808' },
+                    { name: 'Harshini N', mail: 'nharshini2911@gmail.com', phone: '9841307199' },
+                    { name: 'R.N Aswin Raj', mail: 'aswinrajmtechcse@gmail.com', phone: '8939158029' },
+                    { name: 'Sujitha S', mail: 'sujithasuba367@gmail.com', phone: '6383246046' },
+                    { name: 'Mohammed Shahrukhuddeen N', mail: 'shahrukh81244218@gmail.com', phone: '8148600471' },
+                    { name: 'Larel Adhesh M', mail: 'larelmsd@gmail.com', phone: '9500116778' }
+                ];
+                
+                const grid = document.querySelector('.developers-grid');
+                devs.forEach(dev => {
+                    grid.innerHTML += `
+                        <div class="dev-card">
+                            <div class="dev-icon">👨‍💻</div>
+                            <div class="dev-name">${dev.name}</div>
+                            <div class="dev-info"><span>✉</span> ${dev.mail}</div>
+                            <div class="dev-info"><span>📱</span> ${dev.phone}</div>
+                        </div>
+                    `;
+                });
+            </script>
+        </div>
+
+        <div class="btn-container">
+            <a href="index.html" class="back-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                Return to Start
+            </a>
+        </div>
+    </div>
+</body>
+</html>
